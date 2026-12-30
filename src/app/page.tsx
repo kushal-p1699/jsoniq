@@ -1,11 +1,7 @@
 import { JsoniqWorkspace } from "@/components/jsoniq-workspace";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SeoSection } from "@/components/seo-section";
-import {
-  FAQ_ITEMS,
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_URL,
-} from "@/lib/site";
+import { FAQ_ITEMS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -55,6 +51,7 @@ export default function HomePage() {
       />
       <JsoniqWorkspace />
       <SeoSection />
+      <SpeedInsights />
     </>
   );
 }
