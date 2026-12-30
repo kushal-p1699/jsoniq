@@ -23,8 +23,8 @@ export function ShortcutsDialog({
 }: ShortcutsDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
+      <DialogContent className="sm:max-w-lg">
+        <DialogHeader className="pr-6">
           <DialogTitle className="flex items-center gap-2 text-base">
             <Keyboard className="size-4 text-muted-foreground" />
             Keyboard Shortcuts
@@ -33,7 +33,7 @@ export function ShortcutsDialog({
             Work quickly without leaving the keyboard.
           </DialogDescription>
         </DialogHeader>
-        <div className="divide-y divide-border">
+        <div className="min-w-0 divide-y divide-border">
           {SHORTCUTS.map((shortcut) => {
             const keys = isMac ? shortcut.mac : shortcut.other;
             return (
@@ -41,11 +41,11 @@ export function ShortcutsDialog({
                 key={shortcut.id}
                 className="flex items-center justify-between gap-4 py-2.5 text-sm"
               >
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="font-medium text-foreground">
                     {shortcut.label}
                   </div>
-                  <div className="truncate text-xs text-muted-foreground">
+                  <div className="text-xs leading-relaxed text-muted-foreground">
                     {shortcut.description}
                   </div>
                 </div>

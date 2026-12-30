@@ -3,6 +3,8 @@ import type { Extension } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { tags as t } from "@lezer/highlight";
 
+const EDITOR_LINE_HEIGHT = "22px";
+
 const baseLayout = {
   "&": {
     fontSize: "13.5px",
@@ -13,29 +15,51 @@ const baseLayout = {
   ".cm-content": {
     padding: "16px 0",
     caretColor: "var(--foreground)",
-    lineHeight: "1.65",
+    lineHeight: EDITOR_LINE_HEIGHT,
   },
   ".cm-line": {
     padding: "0 20px 0 12px",
+    lineHeight: EDITOR_LINE_HEIGHT,
   },
   ".cm-gutters": {
     backgroundColor: "var(--editor)",
     color: "var(--muted-foreground)",
     borderRight: "1px solid var(--border)",
-    minWidth: "48px",
+    fontSize: "12px",
+    lineHeight: EDITOR_LINE_HEIGHT,
   },
   ".cm-lineNumbers .cm-gutterElement": {
-    padding: "0 12px 0 8px",
+    padding: "0 6px 0 12px",
     fontSize: "12px",
-    minWidth: "40px",
+    lineHeight: EDITOR_LINE_HEIGHT,
+    minWidth: "42px",
+    textAlign: "right",
+    fontVariantNumeric: "tabular-nums",
     opacity: "0.75",
   },
+  ".cm-foldGutter": {
+    width: "18px",
+  },
   ".cm-foldGutter .cm-gutterElement": {
-    padding: "0 4px 0 0",
+    padding: "0",
+    width: "18px",
+    display: "flex",
+    alignItems: "flex-start",
+    justifyContent: "center",
+    opacity: "0.55",
+  },
+  ".cm-foldGutter .cm-fold-marker": {
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    opacity: "0.55",
+    width: "18px",
+    height: EDITOR_LINE_HEIGHT,
+    padding: "0",
+    cursor: "pointer",
+  },
+  ".cm-foldGutter .cm-fold-marker svg": {
+    display: "block",
+    flexShrink: "0",
   },
   ".cm-foldGutter .cm-gutterElement:hover": {
     opacity: "1",
@@ -45,8 +69,9 @@ const baseLayout = {
     backgroundColor: "transparent",
     color: "var(--foreground)",
     fontWeight: "500",
+    opacity: "1",
   },
-  ".cm-activeLineGutter .cm-gutterElement": {
+  ".cm-lineNumbers .cm-gutterElement.cm-activeLineGutter": {
     opacity: "1",
   },
   ".cm-cursor, .cm-dropCursor": {
@@ -61,12 +86,18 @@ const baseLayout = {
   ".cm-gutter-lint": {
     width: "14px",
   },
+  ".cm-gutter-lint .cm-gutterElement": {
+    display: "flex",
+    alignItems: "flex-start",
+    justifyContent: "center",
+  },
   ".cm-lint-marker-error": {
     content: "none",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    height: "100%",
+    width: "14px",
+    height: EDITOR_LINE_HEIGHT,
   },
   ".cm-lint-marker-error::before": {
     content: '""',
@@ -82,7 +113,7 @@ const baseLayout = {
     border: "1px solid var(--border)",
     borderRadius: "8px",
     boxShadow: "0 4px 16px rgba(0, 0, 0, 0.12)",
-    fontFamily: "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif",
+    fontFamily: "var(--font-roboto), ui-sans-serif, system-ui, sans-serif",
     fontSize: "12.5px",
   },
   ".cm-tooltip-lint": {

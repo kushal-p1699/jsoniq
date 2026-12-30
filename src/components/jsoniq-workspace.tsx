@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Check, Copy, WrapText } from "lucide-react";
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { ErrorBanner } from "@/components/error-banner";
@@ -10,6 +11,12 @@ import { PrivacyDialog } from "@/components/privacy-dialog";
 import { ShortcutsDialog } from "@/components/shortcuts-dialog";
 import { StatusBar } from "@/components/status-bar";
 import { Toolbar } from "@/components/toolbar";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import {
   formatJson,
   getDocumentStats,
@@ -19,7 +26,6 @@ import {
   type IndentOption,
   type ValidationResult,
 } from "@/lib/json-utils";
-import { SAMPLE_JSON } from "@/lib/sample-json";
 import { useIsMac, useIsMounted } from "@/lib/use-client";
 
 const EMPTY_VALIDATION: ValidationResult = { status: "empty", valid: false };
@@ -191,16 +197,6 @@ export function JsoniqWorkspace() {
     }
   }, [value]);
 
-  const handleLoadSample = React.useCallback(() => {
-    if (validateTimerRef.current) clearTimeout(validateTimerRef.current);
-    const formatted = formatJson(SAMPLE_JSON, indent).output ?? SAMPLE_JSON;
-    editorRef.current?.replaceAll(formatted);
-    setValue(formatted);
-    setValidation(validateJson(formatted));
-    toast.success("Sample JSON loaded");
-    editorRef.current?.focus();
-  }, [indent]);
-
   const handleClear = React.useCallback(() => {
     const previous = editorRef.current?.getValue() ?? value;
     if (!previous) return;
@@ -274,18 +270,11 @@ export function JsoniqWorkspace() {
         <Toolbar
           indent={indent}
           onIndentChange={handleIndentChange}
-          wordWrap={wordWrap}
-          onToggleWordWrap={() => setWordWrap((prev) => !prev)}
           hasContent={hasContent}
-          copied={copied}
           isMac={isMac}
           onFormat={handleFormat}
           onMinify={handleMinify}
-          onValidate={handleValidate}
-          onCopy={handleCopy}
-          onLoadSample={handleLoadSample}
           onClear={handleClear}
-          onOpenShortcuts={() => setShortcutsOpen(true)}
         />
 
         <div className="relative min-h-0 flex-1 overflow-hidden">
@@ -300,6 +289,58 @@ export function JsoniqWorkspace() {
             onMinify={handleMinify}
             onValidate={handleValidate}
           />
+
+          <div
+            aria-label="Editor view actions"
+            className="absolute top-3 right-4 z-10 flex items-center gap-1 rounded-lg border border-border bg-chrome/90 p-1 shadow-sm backdrop-blur-sm"
+          >
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  id="action-copy"
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleCopy}
+                  disabled={!hasContent}
+                  className="h-7 gap-1.5 px-2 text-xs font-medium has-[>svg]:px-2"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="size-3.5 text-status-valid" />
+                      <span className="text-status-valid">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="size-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">Copy JSON to clipboard</TooltipContent>
+            </Tooltip>
+
+            <div className="h-4 w-px bg-border" aria-hidden="true" />
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  id="action-wrap"
+                  variant={wordWrap ? "secondary" : "ghost"}
+                  size="icon-sm"
+                  onClick={() => setWordWrap((prev) => !prev)}
+                  aria-label="Toggle line wrapping"
+                  aria-pressed={wordWrap}
+                  className="size-7 text-muted-foreground hover:text-foreground"
+                >
+                  <WrapText className="size-3.5" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">
+                Word wrap: {wordWrap ? "On" : "Off"}
+              </TooltipContent>
+            </Tooltip>
+          </div>
         </div>
 
         <ErrorBanner
@@ -313,6 +354,8 @@ export function JsoniqWorkspace() {
           cursor={cursor}
           indent={indent}
           onJumpToError={handleJumpToError}
+          onValidate={handleValidate}
+          onOpenShortcuts={() => setShortcutsOpen(true)}
         />
       </main>
 

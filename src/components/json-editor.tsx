@@ -49,7 +49,18 @@ interface JsonEditorProps {
   onValidate: () => void;
 }
 
-const PLACEHOLDER_TEXT = `Paste or type JSON here...\n\nClick "Sample" to load an example.`;
+const PLACEHOLDER_TEXT = "Paste or type JSON here...";
+
+function createFoldMarker(open: boolean): HTMLElement {
+  const span = document.createElement("span");
+  span.className = "cm-fold-marker";
+  span.setAttribute("aria-hidden", "true");
+  span.title = open ? "Fold line" : "Unfold line";
+  span.innerHTML = open
+    ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`
+    : `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`;
+  return span;
+}
 
 export const JsonEditor = React.forwardRef<JsonEditorHandle, JsonEditorProps>(
   function JsonEditor(
@@ -162,7 +173,7 @@ export const JsonEditor = React.forwardRef<JsonEditorHandle, JsonEditorProps>(
           lineNumbers(),
           highlightActiveLineGutter(),
           highlightActiveLine(),
-          foldGutter(),
+          foldGutter({ markerDOM: createFoldMarker }),
           lintGutter(),
           history(),
           drawSelection(),

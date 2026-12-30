@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -20,7 +20,7 @@ export function PrivacyDialog({ open, onOpenChange }: PrivacyDialogProps) {
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-base">
-            <Lock className="size-4 text-status-valid" />
+            <ShieldCheck className="size-4 text-status-valid" />
             100% Local Processing
           </DialogTitle>
           <DialogDescription>

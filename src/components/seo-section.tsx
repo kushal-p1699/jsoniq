@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import { FAQ_ITEMS, GITHUB_REPO_URL, SITE_NAME } from "@/lib/site";
+import { FAQ_ITEMS, SITE_NAME } from "@/lib/site";
 
 export function SeoSection() {
   return (
@@ -87,22 +87,12 @@ export function SeoSection() {
             {SITE_NAME} — Browser-local JSON processing. No accounts, no data
             collection.
           </p>
-          <div className="flex items-center gap-4">
-            <a
-              href="#top"
-              className="transition-colors hover:text-foreground"
-            >
-              Back to editor
-            </a>
-            <a
-              href={GITHUB_REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-foreground"
-            >
-              GitHub
-            </a>
-          </div>
+          <a
+            href="#top"
+            className="transition-colors hover:text-foreground"
+          >
+            Back to editor
+          </a>
         </footer>
       </div>
     </section>

@@ -1,6 +1,18 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, CircleDashed, Info } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  CircleDashed,
+  Info,
+  Keyboard,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import type {
   DocumentStats,
   IndentOption,
@@ -13,6 +25,8 @@ interface StatusBarProps {
   cursor: { line: number; column: number };
   indent: IndentOption;
   onJumpToError: () => void;
+  onValidate: () => void;
+  onOpenShortcuts: () => void;
 }
 
 const INDENT_LABELS: Record<IndentOption, string> = {
@@ -27,11 +41,13 @@ export function StatusBar({
   cursor,
   indent,
   onJumpToError,
+  onValidate,
+  onOpenShortcuts,
 }: StatusBarProps) {
   return (
     <footer
       aria-label="Editor status bar"
-      className="flex h-7 shrink-0 items-center justify-between gap-3 border-t border-border bg-chrome px-3 text-[11px] text-muted-foreground sm:px-4"
+      className="flex h-8 shrink-0 items-center justify-between gap-3 border-t border-border bg-chrome px-3 text-[11px] text-muted-foreground sm:px-4"
     >
       <div
         className="flex min-w-0 items-center gap-2"
@@ -71,13 +87,15 @@ export function StatusBar({
         )}
 
         {validation.status === "skipped" && (
-          <span
+          <button
             id="status-indicator"
-            className="inline-flex items-center gap-1.5 text-muted-foreground"
+            type="button"
+            onClick={onValidate}
+            className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
             <Info className="size-3" />
             <span>Large input — click Validate</span>
-          </span>
+          </button>
         )}
 
         {validation.status === "empty" && (
@@ -102,6 +120,24 @@ export function StatusBar({
         )}
         <span id="status-byte-size">{stats.formattedBytes}</span>
         <span className="hidden lg:inline">{INDENT_LABELS[indent]}</span>
+        <span className="h-3.5 w-px bg-border" aria-hidden="true" />
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              id="action-shortcuts"
+              variant="ghost"
+              size="icon-xs"
+              onClick={onOpenShortcuts}
+              aria-label="Keyboard shortcuts"
+              className="text-muted-foreground hover:text-foreground"
+            >
+              <Keyboard className="size-3.5" />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="top">
+            Shortcuts <span className="ml-1 font-mono opacity-75">?</span>
+          </TooltipContent>
+        </Tooltip>
       </div>
     </footer>
   );

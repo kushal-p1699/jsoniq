@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock } from "lucide-react";
+import { BookOpen, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -19,7 +19,7 @@ function JsoniqLogoMark() {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
-      className="size-5 shrink-0"
+      className="block size-8 shrink-0"
       aria-hidden="true"
     >
       <rect width="24" height="24" rx="5.5" className="fill-primary" />
@@ -60,17 +60,21 @@ function GitHubIcon() {
 
 export function Header({ onOpenPrivacy }: HeaderProps) {
   return (
-    <header className="flex h-12 shrink-0 items-center justify-between border-b border-border bg-chrome px-3 sm:px-4">
-      <div className="flex items-center gap-2.5 min-w-0">
+    <header className="flex h-16 shrink-0 items-center justify-between border-b border-border bg-chrome px-4 sm:px-5">
+      <div className="flex min-w-0 items-center gap-3">
         <a
           href="#top"
-          className="flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="inline-flex h-8 items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="JSONiq home"
         >
           <JsoniqLogoMark />
-          <h1 className="flex items-baseline gap-2 text-[15px] font-semibold tracking-tight text-foreground">
-            <span>JSONiq</span>
-            <span className="hidden text-xs font-normal text-muted-foreground sm:inline">
+          <h1 className="flex h-8 items-center gap-2.5 text-lg font-semibold leading-none tracking-tight text-foreground">
+            <span className="inline-flex items-center leading-none">JSONiq</span>
+            <span
+              className="hidden h-4 w-px shrink-0 bg-muted-foreground/35 sm:block"
+              aria-hidden="true"
+            />
+            <span className="hidden items-center text-xs font-normal leading-none text-muted-foreground sm:inline-flex">
               Formatter, Validator &amp; Minifier
             </span>
           </h1>
@@ -78,29 +82,38 @@ export function Header({ onOpenPrivacy }: HeaderProps) {
       </div>
 
       <nav aria-label="Primary navigation" className="flex items-center gap-1">
-        <a
-          href="#about"
-          className="hidden rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground md:inline-flex"
-        >
-          Guide
-        </a>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              id="guide-link-button"
+              variant="ghost"
+              size="icon-sm"
+              asChild
+              className="text-muted-foreground hover:text-foreground"
+            >
+              <a href="#about" aria-label="Jump to guide">
+                <BookOpen className="size-4" />
+              </a>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">Guide</TooltipContent>
+        </Tooltip>
 
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
               id="privacy-info-button"
               variant="ghost"
-              size="sm"
+              size="icon-sm"
               onClick={onOpenPrivacy}
-              className="h-7 gap-1.5 px-2 text-xs font-medium text-muted-foreground hover:text-foreground"
-              aria-label="Privacy details: processing is local only"
+              className="text-status-valid hover:text-status-valid"
+              aria-label="Privacy details: processed locally in your browser"
             >
-              <Lock className="size-3.5 text-status-valid" />
-              <span className="hidden sm:inline">Local only</span>
+              <ShieldCheck className="size-4" />
             </Button>
           </TooltipTrigger>
           <TooltipContent side="bottom">
-            Processed 100% in your browser
+            100% local · Processed in your browser
           </TooltipContent>
         </Tooltip>
 
